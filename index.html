@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FloraDesk - Tableau de bord</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+</head>
+
+<body class="bg-green-50 flex flex-col min-h-screen">
+
+    <header class="bg-green-800 text-white p-5 md:flex md:items-center md:justify-between">
+
+        <h2 class="text-3xl font-bold">🍀 FloraDesk</h2>
+
+        <nav class="flex flex-col gap-4 mt-5 text-lg font-medium md:flex-row md:mt-0 md:gap-8">
+            <a href="index.html" class="hover:text-green-300">🏠 Tableau de bord</a>
+            <a href="plantes.html" class="hover:text-green-300">🌱 Plantes</a>
+            <a href="meteo.html" class="hover:text-green-300">🌥️ Météo</a>
+        </nav>
+
+    </header>
+
+    <main class="container mx-auto p-5 flex-1">
+
+        <section id="dashboard" class="mb-10">
+
+            <h1 class="text-3xl font-bold text-green-900 mb-2">
+                Tableau de bord
+            </h1>
+
+            <p class="text-gray-600 mb-6">
+                Bienvenue dans votre espace de gestion FloraDesk.
+            </p>
+
+            <div class="grid grid-cols-1 gap-5 md:grid-cols-3">
+
+                <article class="bg-white p-6 rounded-xl shadow-md border-l-4 border-green-600">
+                    <div class="flex justify-between items-center">
+                        <div>
+                            <p class="text-gray-500">Total des références</p>
+                            <h2 id="totalReferences" class="text-3xl font-bold text-green-800 mt-2">
+                                0
+                            </h2>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="bg-white p-6 rounded-xl shadow-md border-l-4 border-blue-500">
+                    <div class="flex justify-between items-center">
+                        <div>
+                            <p class="text-gray-500">Quantité totale en stock</p>
+                            <h2 id="totalQuantity" class="text-3xl font-bold text-blue-700 mt-2">
+                                0
+                            </h2>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="bg-white p-6 rounded-xl shadow-md border-l-4 border-yellow-500">
+                    <div class="flex justify-between items-center">
+                        <div>
+                            <p class="text-gray-500">Valeur totale du stock</p>
+                            <h2 id="totalValue" class="text-3xl font-bold text-yellow-600 mt-2">
+                                0 DH
+                            </h2>
+                        </div>
+                    </div>
+                </article>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer class="bg-green-800 text-white text-center p-5">
+        <p>© 2026 FloraDesk - Fait avec soin pour votre pépinière ✿</p>
+    </footer>
+
+</body>
+
+</html>

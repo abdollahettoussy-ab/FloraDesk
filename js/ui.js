@@ -1,9 +1,11 @@
 const plantList = document.getElementById('plantList')
+const references = document.getElementById('totalReferences')
+const totalquantite = document.getElementById('totalQuantity')
 export function afficherPlantes(plants) {
     let content = "";
     for (let plant of plants) {
-       
-            content += `
+
+        content += `
     <article class="bg-white rounded-2xl shadow-md overflow-hidden hover:shadow-xl transition duration-300">
 
         <img 
@@ -76,8 +78,42 @@ export function afficherPlantes(plants) {
         </div>
     </article>
 `
-        
+
     }
 
     plantList.innerHTML = content;
 }
+export function toutFunction(plants) {
+    totalPrix(plants);
+    totalquntity(plants);
+}
+
+
+function totalPrix(plants) {
+    const value = document.querySelector("#totalValue")
+
+    let total = 0;
+    let temp = plants.filter(e => e.quantity > 0)
+    let temp2 = temp.map(e => e.price * e.quantity)
+    for (let i = 0; i < temp2.length; i++) {
+        total += temp2[i];
+    }
+
+
+    value.textContent = `${total} DH`;
+}
+function totalquntity(plants) {
+    const totalquantite = document.getElementById('totalQuantity')
+    let totale = 0;
+    for (let plant of plants) {
+        totale += plant.quantity
+        
+        console.log(totale);
+    }
+
+    totalquantite.textContent = `${totale}`
+
+
+}
+
+

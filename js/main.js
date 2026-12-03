@@ -1,7 +1,7 @@
 import { getData } from "./data.js";
 import { afficherPlantes } from "./ui.js";
 import { toutFunction } from "./ui.js";
-import { searchPlants } from "./filter.js";
+import { searchPlants, triData, sortPlants } from "./filter.js";
 const data = "./data/plants.json";
 const plants = await getData(data);
 const plantList = document.getElementById('plantList')
@@ -11,6 +11,8 @@ if (plantList !== null) {
 toutFunction(plants);
 
 searchPlants(plants);
+triData(plants);
+sortPlants(plants);
 
 const submitBtn = document.getElementById('submitPlant')
 const form = document.getElementById('plantForm');

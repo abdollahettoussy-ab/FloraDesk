@@ -1,6 +1,6 @@
 const plantList = document.getElementById('plantList')
 const references = document.getElementById('totalReferences')
-const totalquantite = document.getElementById('totalQuantity')
+
 export function afficherPlantes(plants) {
     let content = "";
     for (let plant of plants) {
@@ -91,6 +91,7 @@ export function toutFunction(plants) {
 
 function totalPrix(plants) {
     const value = document.querySelector("#totalValue")
+    if (value === null) return;
 
     let total = 0;
     let temp = plants.filter(e => e.quantity > 0)
@@ -104,16 +105,19 @@ function totalPrix(plants) {
 }
 function totalquntity(plants) {
     const totalquantite = document.getElementById('totalQuantity')
+    if (totalquantite === null) return;
+
     let totale = 0;
     for (let plant of plants) {
         totale += plant.quantity
+
         
-        console.log(totale);
     }
 
     totalquantite.textContent = `${totale}`
 
 
 }
+
 
 

@@ -1,7 +1,7 @@
 import { getData } from "./data.js";
 import { afficherPlantes } from "./ui.js";
 import { toutFunction } from "./ui.js";
-import { searchPlants } from "./filters.js";
+import { searchPlants } from "./filter.js";
 const data = "./data/plants.json";
 const plants = await getData(data);
 const plantList = document.getElementById('plantList')
@@ -68,5 +68,4 @@ if (form !== null) {
 }
 
 
-//   totalPage = Math.ceil(allData.length / limit)
-//   showPage(totalPage)
+

@@ -25,7 +25,7 @@ export function afficherPlantes(plants) {
             </h3>
 
             <p class="text-sm italic text-gray-500 mt-1">
-                ${plant.scientificName}
+                ${plant.scientificName ?? "Non renseigné"}
             </p>
 
             <p class="text-sm text-gray-600 mt-2">
@@ -33,7 +33,7 @@ export function afficherPlantes(plants) {
             </p>
 
             <p class="text-sm text-gray-600 mt-1">
-                Arrosage : ${plant.watering}
+                Arrosage : ${plant.watering ?? "Non renseigné"}
             </p>
 
             <div class="flex justify-between items-center mt-5 border-t pt-4">

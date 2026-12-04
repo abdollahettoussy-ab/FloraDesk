@@ -2,6 +2,7 @@ import { getData } from "./data.js";
 import { afficherPlantes } from "./ui.js";
 import { toutFunction } from "./ui.js";
 import { applyFilters } from "./filter.js";
+import { deletPlants } from "./crud.js";
 const data = "./data/plants.json";
 const plants = await getData(data);
 const plantList = document.getElementById('plantList')
@@ -9,10 +10,9 @@ if (plantList !== null) {
     afficherPlantes(plants);
 }
 toutFunction(plants);
-
 applyFilters(plants);
+deletPlants(plants);
 
-const submitBtn = document.getElementById('submitPlant')
 const form = document.getElementById('plantForm');
 
 if (form !== null) {

@@ -3,6 +3,7 @@ import { afficherPlantes } from "./ui.js";
 import { toutFunction } from "./ui.js";
 import { applyFilters } from "./filter.js";
 import { deletPlants } from "./crud.js";
+import { editPlants } from "./crud.js";
 const data = "./data/plants.json";
 const plants = await getData(data);
 const plantList = document.getElementById('plantList')
@@ -12,6 +13,7 @@ if (plantList !== null) {
 toutFunction(plants);
 applyFilters(plants);
 deletPlants(plants);
+editPlants(plants);
 
 const form = document.getElementById('plantForm');
 
@@ -48,7 +50,9 @@ if (form !== null) {
         if (!/^\d{1,6}(\.\d{1,2})?$/.test(prix)) { alert("Prix invalide"); return; }
         if (!/^$|^https?:\/\/\S+$/i.test(image)) { alert("URL image invalide"); return; }
 
-        plants.push({
+        const editingId = form.dataset.editingId;
+         if(editingId === undefined){
+            plants.push({
             id: "plt-" + Date.now(),
             name,
             category,
@@ -57,11 +61,28 @@ if (form !== null) {
             price: Number(prix),
             image: image || "./img/dd.jpeg"
         })
-        console.log(plants[plants.length - 1]);
-        afficherPlantes(plants);
-        toutFunction(plants);
+        
+        
+         }
+         else{
+            const selectedPlant = plants.find(plant => plant.id === editingId)
+            if (!selectedPlant) return;
+            selectedPlant.name = name;
+            selectedPlant.category = category;
+            selectedPlant.exposition = exposition;
+            selectedPlant.quantity = Number(quantity);
+            selectedPlant.price = Number(prix);
+            selectedPlant.image = image || "./img/dd.jpeg";
 
-         form.reset();
+         }
+        delete form.dataset.editingId;
+
+
+        afficherPlantes(plants);
+        toutFunction(plants); 
+        form.reset();
+
+         
     })
     
 }

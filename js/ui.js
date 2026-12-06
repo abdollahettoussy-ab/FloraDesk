@@ -132,7 +132,7 @@ function totalreferance(plants) {
         }
         return acc;
     }, []);
-    references.textContent = total.length;
+    references.textContent = total.length
 }
 
 

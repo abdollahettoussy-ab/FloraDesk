@@ -4,6 +4,9 @@ import { toutFunction } from "./ui.js";
 import { applyFilters } from "./filter.js";
 import { deletPlants } from "./crud.js";
 import { editPlants } from "./crud.js";
+import { fetchGeocoding } from "../api.js";
+import { meteo } from "../api.js";
+import { initMeteo } from "./weather.js";
 const data = "./data/plants.json";
 const plants = await getData(data);
 const plantList = document.getElementById('plantList')
@@ -14,6 +17,11 @@ toutFunction(plants);
 applyFilters(plants);
 deletPlants(plants);
 editPlants(plants);
+initMeteo();
+const coordinates = await fetchGeocoding("Safi");
+await meteo("Safi");
+const weather = await meteo("Safi");
+
 
 const form = document.getElementById('plantForm');
 

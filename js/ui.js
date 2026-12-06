@@ -3,6 +3,8 @@ const plantList = document.getElementById('plantList')
 
 export function afficherPlantes(plants) {
     let content = "";
+    let stat = document.getElementById('emptyState')
+
     for (let plant of plants) {
 
         content += `
@@ -80,6 +82,14 @@ export function afficherPlantes(plants) {
 `
 
     }
+    if (plants.length === 0) {
+        stat.textContent = "Aucune plante trouvée.";
+        stat.classList.remove("hidden");
+    }
+    else {
+        stat.classList.add("hidden");
+    }
+
 
     plantList.innerHTML = content;
 }

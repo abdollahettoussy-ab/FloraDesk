@@ -14,7 +14,7 @@ export async function initMeteo(){
     if(!btn) return;
     const weather = await meteo("Safi");
     if (!weather) return;
-    
+
     temp.textContent = `${weather.temperature_2m} °C`;
     wind.textContent = `${weather.wind_speed_10m} Km/h°`;
     precipitation.textContent = `${weather.precipitation} mm`;
@@ -36,10 +36,19 @@ export async function initMeteo(){
     wind.textContent = `${weather.wind_speed_10m} km/h`;
     precipitation.textContent = `${weather.precipitation} mm`;
 
+    if(weather.precipitation === 0){
+        advice.textContent = "Vérifiez l'humidité du sol et arrosez si nécessaire."
+    }
+    else if(weather.precipitation < 2){
+        advice.textContent = "Réduisez l'arrosage selon l'humidité du sol."
+    }
+    else{advice.textContent = "Évitez l'arrosage extérieur et vérifiez le drainage."}
+
     
 });
 city.addEventListener("change", () => {
     serchCity.value = "";
+    
 });
 
 }

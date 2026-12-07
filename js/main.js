@@ -1,4 +1,4 @@
-import { getData } from "./data.js";
+import { getData, savedata  } from "./data.js";
 import { afficherPlantes } from "./ui.js";
 import { toutFunction } from "./ui.js";
 import { applyFilters } from "./filter.js";
@@ -85,7 +85,7 @@ if (form !== null) {
          }
         delete form.dataset.editingId;
 
-
+        savedata(plants);
         afficherPlantes(plants);
         toutFunction(plants); 
         form.reset();

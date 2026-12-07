@@ -69,7 +69,6 @@ export function applyFilters(plants) {
     const recherch = document.getElementById('searchPlant');
     const filtrage = document.getElementById('filterCategory');
     const tri = document.getElementById('sortPlants');
-    console.log(recherch, filtrage, tri);
     if (!recherch || !filtrage || !tri)
         return;
     function updatePlants() {

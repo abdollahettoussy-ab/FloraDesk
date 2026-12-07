@@ -1,4 +1,5 @@
 import { afficherPlantes, toutFunction } from "./ui.js";
+import { savedata } from "./data.js";
 
 export function deletPlants(plants) {
     const plantlist = document.getElementById('plantList');
@@ -15,6 +16,7 @@ export function deletPlants(plants) {
         if (index === -1) return;
         if (!confirm("Voulez-vous supprimer cette plante ?")) return;
         plants.splice(index, 1);
+        savedata(plants);
         afficherPlantes(plants);
         toutFunction(plants);
 
